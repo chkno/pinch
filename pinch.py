@@ -1,3 +1,4 @@
+import argparse
 import configparser
 import filecmp
 import functools
@@ -7,7 +8,6 @@ import os
 import os.path
 import shutil
 import subprocess
-import sys
 import tempfile
 import types
 import urllib.parse
@@ -407,10 +407,10 @@ def make_channel(conf: configparser.SectionProxy) -> Channel:
     return channel
 
 
-def main(argv: List[str]) -> None:
+def pin(args: argparse.Namespace) -> None:
     v = Verification()
     config = configparser.ConfigParser()
-    config.read_file(open(argv[1]), argv[1])
+    config.read_file(open(args.channels_file), args.channels_file)
     for section in config.sections():
         channel = make_channel(config[section])
         if 'channel_url' in config[section]:
@@ -421,8 +421,18 @@ def main(argv: List[str]) -> None:
             git_fetch(v, channel)
         config[section]['git_revision'] = channel.git_revision
 
-    with open(argv[1], 'w') as configfile:
+    with open(args.channels_file, 'w') as configfile:
         config.write(configfile)
 
 
-main(sys.argv)
+def main() -> None:
+    parser = argparse.ArgumentParser(prog='pinch')
+    subparsers = parser.add_subparsers(dest='mode', required=True)
+    parser_pin = subparsers.add_parser('pin')
+    parser_pin.add_argument('channels_file', type=str)
+    parser_pin.set_defaults(func=pin)
+    args = parser.parse_args()
+    args.func(args)
+
+
+main()

@@ -6,6 +6,10 @@ PARALLELISM=4
 
 find . -name '*.py' -print0 | xargs -0 mypy --strict --ignore-missing-imports
 
+for test in tests/*;do
+  "$test"
+done
+
 find . -name '*_test.py' -print0 | xargs -0 -r -n1 python3
 
 find . -name '*.py' -print0 | xargs -0 pylint --reports=n --persistent=n --ignore-imports=y -d fixme,invalid-name,missing-docstring,subprocess-run-check,too-few-public-methods

@@ -1,5 +1,7 @@
 #!/bin/sh
 
+set -e
+
 repo_dir1="`mktemp -d`"
 repo1="$repo_dir1/repo"
 git init "$repo1"

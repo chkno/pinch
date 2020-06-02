@@ -1,7 +1,7 @@
 { pkgs ? import <nixpkgs> { } }:
 pkgs.mkShell rec {
   doCheck = true;
-  buildInputs = with pkgs; [ (python3.withPackages (ps: with ps; [ xdg ])) ];
+  buildInputs = with pkgs; [ python3 ];
   checkInputs = with pkgs; [
     mypy
     python3Packages.autopep8

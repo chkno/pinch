@@ -1,5 +1,10 @@
 set -e
 
+export GIT_AUTHOR_NAME=automation
+export GIT_COMMITTER_NAME=automation
+export GIT_AUTHOR_EMAIL=auto@mati.on
+export GIT_COMMITTER_EMAIL=auto@mati.on
+
 cache_dir=$(mktemp -d)
 export XDG_CACHE_HOME=$cache_dir
 

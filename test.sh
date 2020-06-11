@@ -4,7 +4,8 @@ set -e
 
 PARALLELISM=4
 
-find . -name '*.py' -print0 | xargs -0 mypy --strict --ignore-missing-imports
+find . -name build -prune -o -name dist -prune -o -name '*.py' -print0 |
+  xargs -0 mypy --strict --ignore-missing-imports
 
 for test in tests/*;do
   if [ ! -d "$test" ];then

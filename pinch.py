@@ -527,7 +527,7 @@ def git_revision_name(v: Verification, channel: Channel) -> str:
                       process.stdout.decode().strip())
 
 
-def read_search_path(conf: configparser.SectionProxy) -> Channel:
+def read_search_path(conf: configparser.SectionProxy) -> SearchPath:
     return Channel(**dict(conf.items()))
 
 
@@ -544,9 +544,9 @@ def pin(args: argparse.Namespace) -> None:
         if args.channels and section not in args.channels:
             continue
 
-        channel = read_search_path(config[section])
+        sp = read_search_path(config[section])
 
-        channel.pin(v, config[section])
+        sp.pin(v, config[section])
 
     with open(args.channels_file, 'w') as configfile:
         config.write(configfile)

@@ -1,9 +1,11 @@
 [nixos]
+type = channel
 channel_url = https://channels.nixos.org/nixos-20.03
 git_repo = https://github.com/NixOS/nixpkgs.git
 git_ref = nixos-20.03
 
 [nixos-hardware]
+type = git
 git_repo = https://github.com/NixOS/nixos-hardware.git
 git_ref = master
 

@@ -662,7 +662,6 @@ def updateCommand(args: argparse.Namespace) -> None:
                 'Cannot update unpinned channel "%s" (Run "pin" before "update")' %
                 section)
         if isinstance(sp, AliasSearchPath):
-            assert 'git_repo' not in config[section]
             continue
         tarball = sp.fetch(v, pin)
         exprs[section] = (

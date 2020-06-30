@@ -1,8 +1,8 @@
 from setuptools import setup
 
 setup(
-    name="pinch",
-    version="2.1.1",
+    name='pinch',
+    version='3.0.0-pre',
     py_modules=['pinch'],
-    entry_points={"console_scripts": ["pinch = pinch:main"]},
+    entry_points={'console_scripts': ['pinch = pinch:main']},
 )

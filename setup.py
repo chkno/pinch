@@ -5,4 +5,5 @@ setup(
     version='3.0.0-pre',
     py_modules=['pinch'],
     entry_points={'console_scripts': ['pinch = pinch:main']},
+    dependency_links=['https://scottworley.com/git/git-cache'],
 )

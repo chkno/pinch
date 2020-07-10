@@ -1,4 +1,6 @@
 ## [Unreleased]
+### Changed
+- Moved git cache out to a separate library
 
 ## [2.1.1] - 2020-07-01
 ### Changed

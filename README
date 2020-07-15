@@ -31,4 +31,4 @@ Advantages over nix-channel:
 
     * Deploy the exact same channel content to multiple machines.
     * Store your pin file in revision control for more powerful rollback mechanism than `nix-channel --rollback`.
-    * Chanel contents are verified by hash before being installed.
+    * Channel contents are verified by hash before being installed.

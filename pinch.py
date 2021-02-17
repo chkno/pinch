@@ -304,16 +304,28 @@ def digest_file(filename: str) -> Digest16:
 
 def to_Digest16(v: Verification, digest32: Digest32) -> Digest16:
     v.status('Converting digest to base16')
-    process = subprocess.run(
-        ['nix', 'to-base16', '--type', 'sha256', digest32], stdout=subprocess.PIPE)
+    process = subprocess.run(['nix',
+                              '--experimental-features',
+                              'nix-command',
+                              'to-base16',
+                              '--type',
+                              'sha256',
+                              digest32],
+                             stdout=subprocess.PIPE)
     v.result(process.returncode == 0)
     return Digest16(process.stdout.decode().strip())
 
 
 def to_Digest32(v: Verification, digest16: Digest16) -> Digest32:
     v.status('Converting digest to base32')
-    process = subprocess.run(
-        ['nix', 'to-base32', '--type', 'sha256', digest16], stdout=subprocess.PIPE)
+    process = subprocess.run(['nix',
+                              '--experimental-features',
+                              'nix-command',
+                              'to-base32',
+                              '--type',
+                              'sha256',
+                              digest16],
+                             stdout=subprocess.PIPE)
     v.result(process.returncode == 0)
     return Digest32(process.stdout.decode().strip())
 

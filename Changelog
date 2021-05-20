@@ -1,5 +1,10 @@
 ## [Unreleased]
+
+
+## [3.0.3] - 2021-05-20
+### Changed
 - Don't pass --experimental-features to old nix versions
+
 
 ## [3.0.2] - 2021-02-16
 ### Changed

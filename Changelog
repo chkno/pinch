@@ -1,4 +1,7 @@
 ## [Unreleased]
+
+
+## [3.0.4] - 2021-06-07
 ### Changed
 - Use nix from nixpkgs rather than from PATH.  This is needed when the nix in
 PATH is nixUnstable-3.0pre20201020_e0ca98c or later because nix commit

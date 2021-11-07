@@ -1,4 +1,6 @@
 ## [Unreleased]
+### Changed
+- Show the channel URL being fetched.
 
 
 ## [3.0.5] - 2021-07-09

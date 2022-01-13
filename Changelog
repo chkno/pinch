@@ -1,5 +1,6 @@
 ## [Unreleased]
 ### Changed
+- Deprecate pinch.
 - Show the channel URL being fetched.
 
 

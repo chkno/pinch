@@ -1,3 +1,9 @@
+# Deprecated
+
+Now that [flakes][https://nixos.wiki/wiki/Flakes] are more or less ready for
+general use, this is mostly of historical interest.
+
+
 # Pinch
 
 PIN CHannels - a simple drop-in replacement for `nix-channel --update`.
@@ -38,7 +44,7 @@ The second "update" command applies these changes to your nix channels, like `ni
 | command_not_found_handle     |     yes     |         ?       |    -    |     yes    |  yes  |
 | Verifies tarball == git repo |      -      |         -       |    -    |      -     |  yes  |
 | Rejects force pushes         |      -      |         -       |    -    |      -     |  yes  |
-| Ready to use today           |     yes     |         -       |   yes   |      -     |  yes  |
+| Ready to use today           |     yes     |         -       |   yes   |     yes    |  yes  |
 
 [require.nix]: https://www.youtube.com/watch?v=DHOLjsyXPtM
 [niv]: https://github.com/nmattia/niv

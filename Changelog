@@ -2,6 +2,7 @@
 ### Changed
 - Deprecate pinch.
 - Show the channel URL being fetched.
+- Use nix 2.3 because 2.4 broke <nix/unpack-channel.nix>.
 
 
 ## [3.0.5] - 2021-07-09

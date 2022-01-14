@@ -9,6 +9,7 @@ find . -name build -prune -o -name dist -prune -o -name '*.py' -print0 |
 
 for test in tests/*;do
   if [ ! -d "$test" ];then
+    echo "### Running test $test" >&2
     "$test"
   fi
 done

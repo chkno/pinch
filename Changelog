@@ -1,4 +1,7 @@
 ## [Unreleased]
+
+
+## [3.0.6] - 2022-01-19
 ### Changed
 - Deprecate pinch.
 - Show the channel URL being fetched.

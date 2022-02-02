@@ -1,4 +1,6 @@
 ## [Unreleased]
+### Changed
+- Don't leave old channels laying around
 
 
 ## [3.0.6] - 2022-01-19

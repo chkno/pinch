@@ -1,4 +1,7 @@
 ## [Unreleased]
+
+
+## [3.0.8] - 2022-04-15
 ### Fixed
 - Fix tests after restricted mode support update
 - Fix git-cache fetch URL

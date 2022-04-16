@@ -1,4 +1,7 @@
 ## [Unreleased]
+
+
+## [3.0.9] - 2022-04-16
 ### Fixed
 - Really fix tests after restricted mode support update, whether or not the user has channels.
 

@@ -64,7 +64,7 @@ class Verification:
 
     @staticmethod
     def _color(s: str, c: int) -> str:
-        return '\033[%2dm%s\033[00m' % (c, s)
+        return f'\033[{c:2d}m{s}\033[00m'
 
     def result(self, r: bool) -> None:
         message, color = {True: ('OK ', 92), False: ('FAIL', 91)}[r]
@@ -247,7 +247,7 @@ def compare(a: str, b: str) -> Tuple[List[str], List[str], List[str]]:
 
 def fetch_channel(
         v: Verification, channel: ChannelSearchPath) -> Tuple[str, str]:
-    v.status('Fetching channel from %s' % channel.channel_url)
+    v.status(f'Fetching channel from {channel.channel_url}')
     with urllib.request.urlopen(channel.channel_url, timeout=10) as request:
         channel_html = request.read().decode()
         forwarded_url = request.geturl()
@@ -343,7 +343,7 @@ def fetch_with_nix_prefetch_url(
         v: Verification,
         url: str,
         digest: Digest16) -> str:
-    v.status('Fetching %s' % url)
+    v.status(f'Fetching {url}')
     process = subprocess.run(
         ['nix-prefetch-url', '--print-path', url, digest], stdout=subprocess.PIPE)
     v.result(process.returncode == 0)
@@ -351,7 +351,7 @@ def fetch_with_nix_prefetch_url(
     assert empty == ''
     v.check("Verifying nix-prefetch-url's digest",
             to_Digest16(v, Digest32(prefetch_digest)) == digest)
-    v.status("Verifying digest of %s" % path)
+    v.status(f"Verifying digest of {path}")
     file_digest = digest_file(path)
     v.result(file_digest == digest)
     return path  # type: ignore  # (for old mypy)
@@ -376,10 +376,7 @@ def tarball_cache_file(channel: TarrableSearchPath, pin: GitPin) -> str:
     return os.path.join(
         xdg.XDG_CACHE_HOME,
         'pinch/git-tarball',
-        '%s-%s-%s' %
-        (digest_string(channel.git_repo.encode()),
-         pin.git_revision,
-         pin.release_name))
+        f'{digest_string(channel.git_repo.encode())}-{pin.git_revision}-{pin.release_name}')
 
 
 def verify_git_ancestry(
@@ -388,7 +385,7 @@ def verify_git_ancestry(
         old_revision: str,
         new_revision: str) -> None:
     cachedir = git_cache.git_cachedir(channel.git_repo)
-    v.status('Verifying rev is an ancestor of previous rev %s' % old_revision)
+    v.status(f'Verifying rev is an ancestor of previous rev {old_revision}')
     process = subprocess.run(['git',
                               '-C',
                               cachedir,
@@ -408,8 +405,8 @@ def compare_tarball_and_git(
     match, mismatch, errors = compare(os.path.join(
         channel_contents, pin.release_name), git_contents)
     v.ok()
-    v.check('%d files match' % len(match), len(match) > 0)
-    v.check('%d files differ' % len(mismatch), len(mismatch) == 0)
+    v.check(f'{len(match)} files match', len(match) > 0)
+    v.check(f'{len(mismatch)} files differ', len(mismatch) == 0)
     expected_errors = [
         '.git-revision',
         '.version-suffix',
@@ -421,14 +418,9 @@ def compare_tarball_and_git(
         if ee in errors:
             errors.remove(ee)
             benign_errors.append(ee)
+    v.check(f'{len(errors)} unexpected incomparable files', len(errors) == 0)
     v.check(
-        '%d unexpected incomparable files' %
-        len(errors),
-        len(errors) == 0)
-    v.check(
-        '(%d of %d expected incomparable files)' %
-        (len(benign_errors),
-         len(expected_errors)),
+        f'({len(benign_errors)} of {len(expected_errors)} expected incomparable files)',
         len(benign_errors) == len(expected_errors))
 
 
@@ -436,7 +428,7 @@ def extract_tarball(
         v: Verification,
         table: Dict[str, ChannelTableEntry],
         dest: str) -> None:
-    v.status('Extracting tarball %s' % table['nixexprs.tar.xz'].file)
+    v.status(f"Extracting tarball {table['nixexprs.tar.xz'].file}")
     shutil.unpack_archive(table['nixexprs.tar.xz'].file, dest)
     v.ok()
 
@@ -473,12 +465,10 @@ def git_get_tarball(
         output_filename = os.path.join(
             output_dir, pin.release_name + '.tar.xz')
         with open(output_filename, 'w', encoding='utf-8') as output_file:
-            v.status(
-                'Generating tarball for git revision %s' %
-                pin.git_revision)
+            v.status(f'Generating tarball for git revision {pin.git_revision}')
             with subprocess.Popen(
                     ['git', '-C', git_cache.git_cachedir(channel.git_repo),
-                        'archive', '--prefix=%s/' % pin.release_name, pin.git_revision],
+                        'archive', f'--prefix={pin.release_name}/', pin.git_revision],
                     stdout=subprocess.PIPE) as git:
                 with subprocess.Popen(['xz'], stdin=git.stdout, stdout=output_file) as xz:
                     xz.wait()
@@ -503,8 +493,7 @@ def check_channel_metadata(
         v.result(f.read(999) == pin.git_revision)
 
     v.status(
-        'Verifying version-suffix is a suffix of release name %s:' %
-        pin.release_name)
+        f'Verifying version-suffix is a suffix of release name {pin.release_name}:')
     with open(os.path.join(channel_contents, pin.release_name, '.version-suffix'),
               encoding='utf-8') as f:
         version_suffix = f.read(999)
@@ -547,8 +536,7 @@ def git_revision_name(
                               git_revision],
                              stdout=subprocess.PIPE)
     v.result(process.returncode == 0 and process.stdout != b'')
-    return '%s-%s' % (os.path.basename(channel.git_repo),
-                      process.stdout.decode().strip())
+    return f'{os.path.basename(channel.git_repo)}-{process.stdout.decode().strip()}'
 
 
 K = TypeVar('K')
@@ -594,8 +582,7 @@ def read_pinned_config_section(
     sp, pin = read_config_section(conf)
     if pin is None:
         raise Exception(
-            'Cannot update unpinned channel "%s" (Run "pin" before "update")' %
-            section)
+            f'Cannot update unpinned channel "{section}" (Run "pin" before "update")')
     return sp, pin
 
 
@@ -613,7 +600,7 @@ def read_config_files(
         config = read_config(file)
         for section in config.sections():
             if section in merged_config:
-                raise Exception('Duplicate channel "%s"' % section)
+                raise Exception('Duplicate channel "{section}"')
             merged_config[section] = config[section]
     return merged_config
 
@@ -652,11 +639,11 @@ def updateCommand(args: argparse.Namespace) -> None:
         assert not isinstance(sp, AliasSearchPath)  # mypy can't see through
         assert not isinstance(pin, AliasPin)        # partition_dict()
         tarball = sp.fetch(v, pin)
-        search_paths.extend(["-I", "pinch_tarball_for_%s=%s" %
-                            (pin.release_name, tarball)])
+        search_paths.extend(
+            ["-I", f"pinch_tarball_for_{pin.release_name}={tarball}"])
         exprs[section] = (
-            'f: f { name = "%s"; channelName = "%%s"; src = builtins.storePath "%s"; }' %
-            (pin.release_name, tarball))
+            f'f: f {{ name = "{pin.release_name}"; channelName = "%s"; '
+            f'src = builtins.storePath "{tarball}"; }}')
 
     for section, (sp, pin) in alias.items():
         assert isinstance(sp, AliasSearchPath)  # For mypy
@@ -691,7 +678,7 @@ def main() -> None:
     parser_update = subparsers.add_parser('update')
     parser_update.add_argument('--dry-run', action='store_true')
     parser_update.add_argument('--profile', default=(
-        '/nix/var/nix/profiles/per-user/%s/channels' % getpass.getuser()))
+        f'/nix/var/nix/profiles/per-user/{getpass.getuser()}/channels'))
     parser_update.add_argument('channels_file', type=str, nargs='+')
     parser_update.set_defaults(func=updateCommand)
     args = parser.parse_args()

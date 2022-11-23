@@ -1,6 +1,6 @@
 # Deprecated
 
-Now that [flakes][https://nixos.wiki/wiki/Flakes] are more or less ready for
+Now that [flakes](https://nixos.wiki/wiki/Flakes) are more or less ready for
 general use, this is mostly of historical interest.
 
 

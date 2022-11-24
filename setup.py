@@ -3,7 +3,12 @@ from setuptools import setup
 setup(
     name='pinch',
     version='3.0.10',
+    description="Cache git content locally",
+    author="Scott Worley",
+    author_email="scottworley@scottworley.com",
+    url="https://git.scottworley.com/git-cache",
     py_modules=['pinch'],
+    license="GPL-3.0",
     entry_points={'console_scripts': ['pinch = pinch:main']},
     dependency_links=['https://scottworley.com/git/git-cache'],
 )

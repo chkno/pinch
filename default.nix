@@ -33,7 +33,7 @@ in pkgs.python3Packages.callPackage ({ lib, buildPythonPackage, nix_2_3, git
     checkPhase = "./test.sh";
     meta = {
       description = "A replacement for `nix-channel --update`";
-      homepage = "https://git.scottworley.com/pinc";
+      homepage = "https://git.scottworley.com/pinch";
       license = pkgs.lib.licenses.gpl3;
       maintainers = with pkgs.lib.maintainers; [ chkno ];
     };

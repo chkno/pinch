@@ -2,6 +2,7 @@
 ### Changed
 - Specify license
 - Dropped "pylint: disable=no-self-use"
+- Adapt to nixpkgs nativeCheckInputs change
 
 
 ## [3.0.10] - 2022-11-23

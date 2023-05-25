@@ -1,6 +1,7 @@
 ## [Unreleased]
 ### Changed
 - Specify license
+- Dropped "pylint: disable=no-self-use"
 
 
 ## [3.0.10] - 2022-11-23

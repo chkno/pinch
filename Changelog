@@ -1,4 +1,6 @@
 ## [Unreleased]
+### Changed
+- Show which files are unexpectedly incomparable
 
 
 ## [3.0.11] - 2023-05-24

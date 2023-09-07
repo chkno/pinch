@@ -1,4 +1,7 @@
 ## [Unreleased]
+
+
+## [3.0.12] - 2023-09-07
 ### Changed
 - Show which files are unexpectedly incomparable
 - Allow nixpkgs' new intentionally-invalid symlink

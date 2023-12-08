@@ -1,4 +1,5 @@
 ## [Unreleased]
+- Fixed nested-git issues in pre-commit hook
 - Cleaned up changelog
 
 

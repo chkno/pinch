@@ -1,5 +1,6 @@
 ## [Unreleased]
 - Fixed nested-git issues in pre-commit hook
+- Adapt to new, stricter minidom type checks
 - Cleaned up changelog
 
 

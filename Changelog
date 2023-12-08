@@ -1,42 +1,36 @@
 ## [Unreleased]
+- Cleaned up changelog
 
 
 ## [3.0.12] - 2023-09-07
-### Changed
 - Show which files are unexpectedly incomparable
 - Allow nixpkgs' new intentionally-invalid symlink
 
 
 ## [3.0.11] - 2023-05-24
-### Changed
 - Specify license
 - Dropped "pylint: disable=no-self-use"
 - Adapt to nixpkgs nativeCheckInputs change
 
 
 ## [3.0.10] - 2022-11-23
-### Changed
 - Small cleanups
 
 
 ## [3.0.9] - 2022-04-16
-### Fixed
 - Really fix tests after restricted mode support update, whether or not the user has channels.
 
 
 ## [3.0.8] - 2022-04-15
-### Fixed
 - Fix tests after restricted mode support update (Actually: break them worse)
 - Fix git-cache fetch URL
 
 
 ## [3.0.7] - 2022-02-01
-### Changed
 - Don't leave old channels laying around
 
 
 ## [3.0.6] - 2022-01-19
-### Changed
 - Deprecate pinch.
 - Show the channel URL being fetched.
 - Use nix 2.3 because 2.4 broke <nix/unpack-channel.nix>.
@@ -45,63 +39,50 @@
 
 
 ## [3.0.5] - 2021-07-09
-### Changed
 - Show filename being hashed.  Helps find nix store corruption.
 
 
 ## [3.0.4] - 2021-06-07
-### Changed
 - Use nix from nixpkgs rather than from PATH.  This is needed when the nix in
 PATH is nixUnstable-3.0pre20201020_e0ca98c or later because nix commit
 787469c7b66aec12ab6847e7db2cdc8aef5c325e removed <nix/unpack-channel.nix>.
 
 
 ## [3.0.3] - 2021-05-20
-### Changed
 - Don't pass --experimental-features to old nix versions
 
 
 ## [3.0.2] - 2021-02-16
-### Changed
 - Don't rely on experimental-features=nix-command in system nix.conf
 
 
 ## [3.0.1] - 2020-08-04
-### Changed
 - Make tests fast again when using recent git-cache with backoff
 
 
 ## [3.0.0] - 2020-07-10
-### Changed
 - Moved git cache out to a separate library
 
 
 ## [2.1.1] - 2020-07-01
-### Changed
 - Pin faster: Skip archive comparison if git rev is unchanged
 
 
 ## [2.1.0] - 2020-06-30
-### Added
-- Specify profile path with --profile
+- Allow specifying profile path with --profile
 
 
 ## [2.0.0] - 2020-06-17
-### Changed
 - Config sections must now specify their type explicitly
-
-### Added
-- type=symlink search paths
+- Added type=symlink search paths
 
 
 ## [1.5.1] - 2020-06-17
-### Fixed
 - Support old mypy version 0.701 (by working around its bugs)
 - Version numbers are now semver
 
 
 ## [1.5] - 2020-06-12
-### Fixed
 - Support log.showSignature
 
 

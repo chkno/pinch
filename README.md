@@ -1,9 +1,3 @@
-# Deprecated
-
-Now that [flakes](https://nixos.wiki/wiki/Flakes) are more or less ready for
-general use, this is mostly of historical interest.
-
-
 # Pinch
 
 PIN CHannels - a simple drop-in replacement for `nix-channel --update`.

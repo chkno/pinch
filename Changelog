@@ -1,4 +1,5 @@
 ## [Unreleased]
+- Allow nixpkgs' additional new intentionally-invalid symlinks
 
 
 ## [3.0.12] - 2023-12-07

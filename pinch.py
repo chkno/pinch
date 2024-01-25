@@ -432,6 +432,8 @@ def compare_tarball_and_git(
         'programs.sqlite',
         'svn-revision']
     permitted_errors = [
+        'pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/A/fo@/foo',
+        'pkgs/test/nixpkgs-check-by-name/tests/symlink-invalid/pkgs/by-name/fo/foo/foo',
         'pkgs/test/nixpkgs-check-by-name/tests/symlink-invalid/pkgs/by-name/fo/foo/foo.nix',
     ]
     benign_expected_errors = []

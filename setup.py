@@ -2,7 +2,7 @@ from setuptools import setup
 
 setup(
     name='pinch',
-    version='3.0.13',
+    version='3.0.14-pre',
     description="Cache git content locally",
     author="Scott Worley",
     author_email="scottworley@scottworley.com",

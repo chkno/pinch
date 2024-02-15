@@ -1,4 +1,5 @@
 ## [Unreleased]
+- Fix a bash-ism in test.sh, which is #!/bin/sh
 
 
 ## [3.0.14] - 2024-01-24

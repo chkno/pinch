@@ -1,4 +1,7 @@
 ## [Unreleased]
+
+
+## [3.0.15] - 2024-03-21
 - Fix a bash-ism in test.sh, which is #!/bin/sh
 - Fix setup.py package description
 - Simplify example invocation in README

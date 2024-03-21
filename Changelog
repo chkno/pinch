@@ -1,6 +1,7 @@
 ## [Unreleased]
 - Fix a bash-ism in test.sh, which is #!/bin/sh
 - Fix setup.py package description
+- Simplify example invocation in README
 
 
 ## [3.0.14] - 2024-01-24

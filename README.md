@@ -4,8 +4,8 @@ PIN CHannels - a simple drop-in replacement for `nix-channel --update`.
 
 Example usage, being invoked on the example "channels" file included here:
 
-    $ python3 pinch.py pin channels
-    $ python3 pinch.py update channels
+    $ pinch pin channels
+    $ pinch update channels
 
 
 The first "pin" command will add these fields to the file:

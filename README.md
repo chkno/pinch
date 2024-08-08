@@ -40,6 +40,8 @@ The second "update" command applies these changes to your nix channels, like `ni
 | Rejects force pushes         |      -      |         -       |    -    |      -     |  yes  |
 | Ready to use today           |     yes     |         -       |   yes   |     yes    |  yes  |
 
+See also [auto-upgrade-with-pinch](https://git.scottworley.com/auto-upgrade-with-pinch).
+
 [require.nix]: https://www.youtube.com/watch?v=DHOLjsyXPtM
 [niv]: https://github.com/nmattia/niv
 [flakes]: https://github.com/nixos/rfcs/pull/49

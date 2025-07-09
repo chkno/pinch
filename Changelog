@@ -1,4 +1,7 @@
 ## [Unreleased]
+
+
+## [3.2.0] - 2025-07-09
 - Stop using ancient nix_2_3
 
 

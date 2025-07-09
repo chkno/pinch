@@ -1,4 +1,7 @@
 ## [Unreleased]
+
+
+## [3.3.0] - 2025-07-09
 - Use nix executables in $PATH
 
 

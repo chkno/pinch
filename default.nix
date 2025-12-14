@@ -28,7 +28,7 @@ in pkgs.python3Packages.callPackage ({ lib, buildPythonPackage, setuptools, nix
   , git, autopep8, mypy, pylint, git-cache, }:
   buildPythonPackage rec {
     pname = "pinch";
-    version = "3.3.2-pre";
+    version = "3.3.2";
     src = lib.cleanSource ./.;
     pyproject = true;
     build-system = [ setuptools ];

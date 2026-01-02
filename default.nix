@@ -4,11 +4,6 @@
 }:
 
 let
-  checkInputsAreNative = pkgs.lib.hasInfix "nativeCheckInputs" (
-    builtins.readFile <nixpkgs/doc/stdenv/stdenv.chapter.md>
-  );
-  checkInputsName = if checkInputsAreNative then "nativeCheckInputs" else "checkInputs";
-
   git-cache-fallback =
     {
       buildPythonPackage,
@@ -29,7 +24,7 @@ let
       pyproject = true;
       build-system = [ setuptools ];
       propagatedBuildInputs = [ backoff ];
-      "${checkInputsName}" = [
+      nativeCheckInputs = [
         git
         mypy
       ];
@@ -58,7 +53,7 @@ pkgs.python3Packages.callPackage
       pyproject = true;
       build-system = [ setuptools ];
       propagatedBuildInputs = [ git-cache ];
-      "${checkInputsName}" = [
+      nativeCheckInputs = [
         nix
         git
         mypy

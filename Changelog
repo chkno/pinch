@@ -1,4 +1,6 @@
 ## [Unreleased]
+
+## [3.3.3] - 2026-05-03
 - Use a proper User-Agent when fetching channel info
 
 ## [3.3.2] - 2025-12-14

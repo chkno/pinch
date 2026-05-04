@@ -1,1 +1,1 @@
-pinch_version = '3.3.3-pre'
+pinch_version = '3.3.3'

@@ -48,7 +48,7 @@ pkgs.python3Packages.callPackage
     }:
     buildPythonPackage rec {
       pname = "pinch";
-      version = "3.3.2";
+      version = "3.3.3-pre";
       src = lib.cleanSource ./.;
       pyproject = true;
       build-system = [ setuptools ];
